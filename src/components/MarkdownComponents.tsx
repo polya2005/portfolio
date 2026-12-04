@@ -47,8 +47,8 @@ function P(props: object) {
   );
 }
 
-function A(props: { href: string }) {
-  if (["youtube", "embed"].every((item) => props.href.includes(item))) {
+function A(props: { href?: string }) {
+  if (["youtube", "embed"].every((item) => props.href?.includes(item))) {
     return (
       <div className="relative pb-[56.25%] w-3/4 aspect-video m-auto">
         <iframe
