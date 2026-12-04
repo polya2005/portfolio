@@ -20,10 +20,12 @@ const projects: Map<string, ProjectItem> = new Map([
     "Fire Alarm Simulator",
     {
       title: "Fire Alarm Simulator",
-      description: "Remember that frustration of someone setting off the fire alarm at 1 AM during the finals week? Double the frustration and give it to the next person! I designed and built a fire alarm simulator which imitates the sound of a fire alarm with just a press of a button. The project involved design and fabrication of a PCB and 3D printing the enclosure.",
+      description:
+        "Remember that frustration of someone setting off the fire alarm at 1 AM during the finals week? Double the frustration and give it to the next person! I designed and built a fire alarm simulator which imitates the sound of a fire alarm with just a press of a button. The project involved design and fabrication of a PCB and 3D printing the enclosure.",
       skills: [ProjectSkill.PcbDesign, ProjectSkill.ThreeDPrinting],
       fileName: "fire-alarm-sim/fire-alarm-sim.md",
-    }
+      imagePath: "/projects/fire-alarm-sim/result_front.jpeg",
+    },
   ],
   [
     "FPGA Spinthesizer",
