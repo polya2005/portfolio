@@ -2,10 +2,35 @@ import { ProjectSkill, type ProjectItem } from "./types";
 
 const projects: Map<string, ProjectItem> = new Map([
   [
+    "IoT RGB Matrix",
+    {
+      title: "IoT RGB Matrix",
+      description:
+        "I designed and built a 40x40 RGB LED matrix display that can be controlled over Wi-Fi using a web interface. The project involved designing the PCB, creating an FPGA-based driver, programming the microcontroller, and creating the web application.",
+      skills: [
+        ProjectSkill.Verilog,
+        ProjectSkill.PcbDesign,
+        ProjectSkill.C,
+        ProjectSkill.Cpp,
+      ],
+      fileName: "iot-rgb-matrix/iot-rgb-matrix.md",
+    },
+  ],
+  [
+    "Fire Alarm Simulator",
+    {
+      title: "Fire Alarm Simulator",
+      description: "Remember that frustration of someone setting off the fire alarm at 1 AM during the finals week? Double the frustration and give it to the next person! I designed and built a fire alarm simulator which imitates the sound of a fire alarm with just a press of a button. The project involved design and fabrication of a PCB and 3D printing the enclosure.",
+      skills: [ProjectSkill.PcbDesign, ProjectSkill.ThreeDPrinting],
+      fileName: "fire-alarm-sim/fire-alarm-sim.md",
+    }
+  ],
+  [
     "FPGA Spinthesizer",
     {
       title: "FPGA Spinthesizer",
-      description: "In a team of two, we built the FPGA Spinthesizer, a MIDI-compatible, stepper-motor-based synthesizer which also improvises a musical response to the user's tunes. I was responsible for the high-level system design, tone generation on the stepper motors, PCB design, and mechanical assembly.",
+      description:
+        "In a team of two, we built the FPGA Spinthesizer, a MIDI-compatible, stepper-motor-based synthesizer which also improvises a musical response to the user's tunes. I was responsible for the high-level system design, tone generation on the stepper motors, PCB design, and mechanical assembly.",
       skills: [
         ProjectSkill.Verilog,
         ProjectSkill.PcbDesign,
