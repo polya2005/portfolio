@@ -47,10 +47,27 @@ function P(props: object) {
   );
 }
 
-function A(props: object) {
-  return (
-    <a className="text-accent hover:underline text-2xl text-sans" {...props} />
-  );
+function A(props: { href: string }) {
+  if (["youtube", "embed"].every((item) => props.href.includes(item))) {
+    return (
+      <div className="relative pb-[56.25%] w-3/4 aspect-video m-auto">
+        <iframe
+          src={props.href}
+          width="100%"
+          height="100%"
+          className="absolute"
+          allowFullScreen
+        />
+      </div>
+    );
+  } else {
+    return (
+      <a
+        className="text-accent hover:underline text-2xl text-sans"
+        {...props}
+      />
+    );
+  }
 }
 
 function OL(props: object) {
@@ -106,7 +123,11 @@ function TD(props: object) {
   return <td className="border border-text-primary px-4 py-2" {...props} />;
 }
 
-function Code(props: {children?: React.ReactNode; className?: string, node?: any}) {
+function Code(props: {
+  children?: React.ReactNode;
+  className?: string;
+  node?: any;
+}) {
   const { children, className, node, ...rest } = props;
   const match = /language-(\w+)/.exec(className || "");
   return match ? (
@@ -118,18 +139,21 @@ function Code(props: {children?: React.ReactNode; className?: string, node?: any
       style={dracula}
     />
   ) : (
-    <code {...rest} className={`bg-bg-elevated text-text-secondary font-mono p-1 rounded ${className}`}>
+    <code
+      {...rest}
+      className={`bg-bg-elevated text-text-secondary font-mono p-1 rounded ${className}`}
+    >
       {children}
     </code>
   );
 }
 
-function Image(props: {src?: string;}) {
+function Image(props: { src?: string }) {
   const { src, ...rest } = props;
   return (
     <div className="flex justify-center items-center w-full h-auto">
       <img
-        className="max-w-full h-auto max-h-[60vh] rounded-lg my-4"
+        className="max-w-3/4 h-auto max-h-[60vh] rounded-lg my-4"
         src={`${import.meta.env.BASE_URL}${src}`}
         {...rest}
       />
