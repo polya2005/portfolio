@@ -37,9 +37,9 @@ The first thought that comes to everyone's mind is to use a 555 timer in astable
 
 The circuit is a simple relaxation oscillator. The op-amp is configured as a comparator with hysteresis, and the capacitor charges and discharges through the resistor network, creating a square wave output. The frequency can be calculated using the formula:
 
-$$f=\\frac{1}{2R_1C_1\\ln3}$$
+$$f=\frac{1}{2R_1C_1\ln3}$$
 
-This works as long as $R_2=R_3$. As shown in the schematic, I used $R_1=1.3k\\Omega$, $R_2=R_3=100k\\Omega$, and $C_1=0.68\\mu F$, which gives a frequency of about 515 Hz. Close enough for my purposes.
+This works as long as $R_2=R_3$. As shown in the schematic, I used $R_1=1.3k\Omega$, $R_2=R_3=100k\Omega$, and $C_1=0.68\mu F$, which gives a frequency of about 515 Hz. Close enough for my purposes.
 
 ### Generating a 1 Hz Square Wave
 
@@ -47,7 +47,7 @@ This is basically the same circuit as the 520 Hz square wave generator, but with
 
 ![1 Hz square wave generator](/projects/fire-alarm-sim/schematic-1hz.png)
 
-Here, I used $R_4=68k\\Omega$, $R_5=R_6=100k\\Omega$, and $C_2=6.8\\mu F$, which gives a frequency of about 0.98 Hz. Again, close enough for my purposes.
+Here, I used $R_4=68k\Omega$, $R_5=R_6=100k\Omega$, and $C_2=6.8\mu F$, which gives a frequency of about 0.98 Hz. Again, close enough for my purposes.
 
 ### Generating a Square Wave for the Pause
 
@@ -59,7 +59,7 @@ The `TRIG` pin of the 555 timer is connected to the output of the 1 Hz square wa
 
 $$T = 1.1R_7C_4$$
 
-The pulse width is determined by the values of $R_7$ and $C_4$. In this case, I used $R_7=30k\\Omega$ and $C_4=100\\mu F$, which gives a pulse width of about 3.3 seconds.
+The pulse width is determined by the values of $R_7$ and $C_4$. In this case, I used $R_7=30k\Omega$ and $C_4=100\mu F$, which gives a pulse width of about 3.3 seconds.
 
 When the `TRIG` pin is pulled low by the 1Hz square wave, the 555 timer will generate a high pulse for 3.3 seconds. After that, the output will go low again until the next trigger, which is exactly 4 pulses after the first one. This creates a square wave that is low for every fourth high pulse of the 1Hz square wave, which is exactly what I needed for the pause.
 
