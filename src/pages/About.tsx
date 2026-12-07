@@ -168,7 +168,7 @@ const courseworkData: Year[] = [
 function Intro() {
   return (
     <>
-      <p className="text-text-secondary text-2xl font-sans w-full h-auto px-6">
+      <p className="text-text-secondary text-lg md:text-2xl font-sans w-full h-auto px-4 md:px-6">
         Hi! My name is Boonyakorn Thanpanit, but I usually go by "Than". I am
         from Thailand and currently a student at Massachusetts Institute of
         Technology (MIT), where I am pursuing a degree in Electrical Engineering
@@ -181,7 +181,7 @@ function Intro() {
         silver medalist, and APhO<Tooltip>Asian Physics Olympiad</Tooltip>{" "}
         bronze medalist.
       </p>
-      <p className="text-text-secondary text-2xl font-sans w-full h-auto px-6 mt-6">
+      <p className="text-text-secondary text-lg md:text-2xl font-sans w-full h-auto px-4 md:px-6 mt-6">
         You can contact me through email at{" "}
         <a href="mailto:thanpa28@mit.edu" className="text-accent">
           thanpa28@mit.edu
@@ -203,7 +203,7 @@ function Intro() {
 function Interests() {
   return (
     <>
-      <p className="text-text-secondary text-2xl font-sans w-full h-auto px-6">
+      <p className="text-text-secondary text-lg md:text-2xl font-sans w-full h-auto px-4 md:px-6">
         I am interested in embedded systems, FPGAs, and signal processing. My
         experience in these areas includes a UROP
         <Tooltip>Undergraduate Research Opportunities Program</Tooltip> project
@@ -231,7 +231,7 @@ function Interests() {
         </a>
         .
       </p>
-      <p className="text-text-secondary text-2xl font-sans w-full h-auto px-6 mt-6">
+      <p className="text-text-secondary text-lg md:text-2xl font-sans w-full h-auto px-4 md:px-6 mt-6">
         Outside of academics, I enjoy soccer (both playing as a goalkeeper and
         supporting Liverpool FC), pop music (especially Ed Sheeran), boba, and
         chess.
@@ -243,7 +243,7 @@ function Interests() {
 function TeachingAndResearch() {
   return (
     <>
-      <p className="text-text-secondary text-2xl font-sans w-full h-auto px-6">
+      <p className="text-text-secondary text-lg md:text-2xl font-sans w-full h-auto px-4 md:px-6">
         I have experience as an LA<Tooltip>Lab Assistant</Tooltip> for MIT's
         6.200{" "}
         <span className="italic">
@@ -252,7 +252,7 @@ function TeachingAndResearch() {
         during the Spring 2026 semester. I am also planning to continue working
         as an LA for 6.200 in the Fall 2026 semester.
       </p>
-      <p className="text-text-secondary text-2xl font-sans w-full h-auto px-6 mt-6">
+      <p className="text-text-secondary text-lg md:text-2xl font-sans w-full h-auto px-4 md:px-6 mt-6">
         During the 2025-2026 academic year, I worked as a UROP research
         assistant at MIT CSAIL under the supervision of Professor{" "}
         <a href="http://adam.chlipala.net/" className="text-accent">
@@ -262,7 +262,7 @@ function TeachingAndResearch() {
         above. My contributions to the project included reducing the latency of
         the accelerator by more than 2x, possibly leading to a publication.
       </p>
-      <p className="text-text-secondary text-2xl font-sans w-full h-auto px-6 mt-6">
+      <p className="text-text-secondary text-lg md:text-2xl font-sans w-full h-auto px-4 md:px-6 mt-6">
         In the span of half a decade, I have taught physics, mathematics, and
         astronomy to hundreds of middle and high school students at my alma
         mater,{" "}
@@ -289,10 +289,10 @@ function CourseBulletItem({ courseNumber, courseName }: Course) {
 function SemesterColumn({ semesterName, courses }: Semester) {
   return (
     <div className="flex flex-col items-start gap-2.5">
-      <h4 className="text-text-secondary text-2xl font-mono font-medium">
+      <h4 className="text-text-secondary text-lg md:text-2xl font-mono font-medium">
         {semesterName}
       </h4>
-      <ul className="list-disc text-text-secondary text-xl font-sans pl-6">
+      <ul className="list-disc text-text-secondary text-base md:text-xl font-sans pl-6">
         {courses.map((course) => (
           <CourseBulletItem
             key={course.courseNumber}
@@ -308,10 +308,10 @@ function SemesterColumn({ semesterName, courses }: Semester) {
 function YearSection({ yearName, semesters }: Year) {
   return (
     <div>
-      <h3 className="grow-0 shrink w-full text-text-primary text-[28px] font-mono font-semibold mt-6 mb-4 px-6">
+      <h3 className="grow-0 shrink w-full text-text-primary text-[24px] md:text-[28px] font-mono font-semibold mt-6 mb-4 px-6">
         {yearName}
       </h3>
-      <div className="flex flex-col items-start gap-6 px-6">
+      <div className="flex flex-col items-start gap-4 md:gap-6 px-4 md:px-6">
         {semesters.map((semester) => (
           <SemesterColumn
             key={semester.semesterName}
@@ -329,12 +329,12 @@ function Coursework() {
   return courseworkExpanded ? (
     <>
       <button
-        className="text-text-secondary text-xl font-mono underline hover:cursor-pointer"
+        className="text-text-secondary text-base md:text-xl font-mono underline hover:cursor-pointer"
         onClick={() => setCourseworkExpanded(false)}
       >
         [Hide Coursework]
       </button>
-      <div className="flex flex-col items-start gap-12 w-full">
+      <div className="flex flex-col items-start gap-8 md:gap-12 w-full">
         {courseworkData.map((year) => (
           <YearSection
             key={year.yearName}
@@ -344,7 +344,7 @@ function Coursework() {
         ))}
       </div>
       <button
-        className="text-text-secondary text-xl font-mono underline hover:cursor-pointer mt-4"
+        className="text-text-secondary text-base md:text-xl font-mono underline hover:cursor-pointer mt-4"
         onClick={() => setCourseworkExpanded(false)}
       >
         [Hide Coursework]
@@ -352,7 +352,7 @@ function Coursework() {
     </>
   ) : (
     <button
-      className="text-text-primary text-xl font-mono underline hover:cursor-pointer"
+      className="text-text-primary text-base md:text-xl font-mono underline hover:cursor-pointer"
       onClick={() => setCourseworkExpanded(true)}
     >
       [Show Coursework]
@@ -372,13 +372,13 @@ function CollapsibleSubsection({
     <>
       <div className="flex items-center-safe justify-start gap-0 w-full">
         <h3
-          className="grow-0 shrink text-text-primary text-[28px] font-mono font-medium mt-6 mb-4 px-6"
-          id="name-explanation"
+          className="grow-0 shrink text-text-primary text-[22px] md:text-[28px] font-mono font-medium mt-4 md:mt-6 mb-2 md:mb-4 px-4 md:px-6"
+          id={`${title}`}
         >
           {title}
         </h3>
         <button
-          className="text-text-secondary text-xl font-mono underline hover:cursor-pointer mt-6 mb-3"
+          className="text-text-secondary text-base md:text-2xl font-mono underline hover:cursor-pointer mt-4 md:mt-6 mb-1 md:mb-3"
           onClick={() => setExpanded(!expanded)}
         >
           [{expanded ? "Hide" : "Show"}]
@@ -395,7 +395,7 @@ function MiscInfo() {
   return (
     <>
       <CollapsibleSubsection title="Name Explanation">
-        <p className="text-text-secondary text-2xl font-sans w-full h-auto px-6">
+        <p className="text-text-secondary text-lg md:text-2xl font-sans w-full h-auto px-4 md:px-6">
           In Thailand, people typically have two names that they go by: a formal
           (legal) name and a "nickname". Formal names often have Pali or
           Sanskrit roots and are used in official documents or formal settings.
@@ -405,24 +405,24 @@ function MiscInfo() {
           be); instead, the person's parents can choose any nickname they
           prefer, and the nickname is used in most day-to-day situations.
         </p>
-        <p className="text-text-secondary text-2xl font-sans w-full h-auto px-6 mt-6">
+        <p className="text-text-secondary text-lg md:text-2xl font-sans w-full h-auto px-4 md:px-6 mt-6">
           My formal name is Boonyakorn Thanpanit, but I go by my nickname "Than"
           which is pronounced /tʰan/ (with an aspirated "t").
         </p>
       </CollapsibleSubsection>
       <CollapsibleSubsection title="My Favorite/Recommended X">
-        <p className="text-text-secondary text-2xl font-sans w-full h-auto px-6">
+        <p className="text-text-secondary text-lg md:text-2xl font-sans w-full h-auto px-4 md:px-6">
           Here are some of my favorite things/recommendations in no particular
           order:
         </p>
-        <ul className="list-disc text-text-secondary text-xl font-sans pl-6 mt-3">
+        <ul className="list-disc text-text-secondary text-base md:text-xl font-sans pl-4 md:pl-6 mt-3">
           <li>
             Ed Sheeran Song: "Perfect". It is called "the anthem of love" for a
             reason.
           </li>
           <li>
             Chess Openings:{" "}
-            <ul className="list-disc text-text-secondary text-xl font-sans pl-6">
+            <ul className="list-disc text-text-secondary text-base md:text-xl font-sans pl-4 md:pl-6">
               <li>
                 For white: London System. Call me boring, but if it works, it
                 works.
@@ -452,27 +452,27 @@ function MiscInfo() {
 function About() {
   return (
     <TooltipProvider>
-      <div className="flex flex-col grow shrink w-full bg-bg-primary/50 rounded-xl p-6 space-x-2.5 items-center-safe">
-        <h1 className="grow-0 shrink text-accent text-5xl font-mono font-bold mt-8 mb-12">
+      <div className="flex flex-col grow shrink w-full bg-bg-primary/50 rounded-xl p-4 md:p-6 space-x-2.5 items-center-safe">
+        <h1 className="grow-0 shrink text-accent text-4xl md:text-6xl font-mono font-bold mt-6 md:mt-8 mb-10 md:mb-12">
           About Me
         </h1>
         <Intro />
         <HorizontalLine />
 
-        <h2 className="grow-0 shrink text-accent text-4xl font-mono font-semibold mt-12 mb-6">
+        <h2 className="grow-0 shrink text-accent text-2xl md:text-4xl text-center font-mono font-semibold mt-10 md:mt-12 mb-4 md:mb-6">
           Interests
         </h2>
         <Interests />
         <HorizontalLine />
 
-        <h2 className="grow-0 shrink text-accent text-4xl font-mono font-semibold mt-12 mb-6">
+        <h2 className="grow-0 shrink text-accent text-2xl md:text-4xl text-center font-mono font-semibold mt-10 md:mt-12 mb-4 md:mb-6">
           Teaching and Research
         </h2>
         <TeachingAndResearch />
         <HorizontalLine />
 
         <h2
-          className="grow-0 shrink text-accent text-4xl font-mono font-semibold mt-12 mb-6"
+          className="grow-0 shrink text-accent text-2xl md:text-4xl text-center font-mono font-semibold mt-10 md:mt-12 mb-4 md:mb-6"
           id="coursework"
         >
           Coursework
@@ -480,7 +480,7 @@ function About() {
         <Coursework />
         <HorizontalLine />
 
-        <h2 className="grow-0 shrink text-accent text-4xl font-mono font-semibold mt-12 mb-6">
+        <h2 className="grow-0 shrink text-accent text-2xl md:text-4xl text-center font-mono font-semibold mt-10 md:mt-12 mb-4 md:mb-6">
           Miscellaneous Information
         </h2>
         <MiscInfo />

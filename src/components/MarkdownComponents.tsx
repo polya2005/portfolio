@@ -5,7 +5,7 @@ import { dracula } from "react-syntax-highlighter/dist/esm/styles/prism";
 function H1(props: object) {
   return (
     <h1
-      className="grow-0 shrink text-accent text-5xl font-mono font-bold mt-12 mb-8"
+      className="grow-0 shrink text-accent text-4xl md:text-6xl font-mono font-bold mt-10 md:mt-12 mb-6 md:mb-8"
       {...props}
     />
   );
@@ -14,7 +14,7 @@ function H1(props: object) {
 function H2(props: object) {
   return (
     <h2
-      className="grow-0 shrink text-accent text-4xl font-mono font-semibold mt-8 mb-6"
+      className="grow-0 shrink text-accent text-2xl md:text-4xl font-mono font-semibold mt-6 md:mt-8 mb-4 md:mb-6"
       {...props}
     />
   );
@@ -23,7 +23,7 @@ function H2(props: object) {
 function H3(props: object) {
   return (
     <h3
-      className="grow-0 shrink w-full text-text-primary text-[28px] font-mono font-semibold mt-6 mb-4"
+      className="grow-0 shrink w-full text-text-primary text-[24px] md:text-[28px] font-mono font-semibold mt-4 md:mt-6 mb-2 md:mb-4"
       {...props}
     />
   );
@@ -32,7 +32,7 @@ function H3(props: object) {
 function H4(props: object) {
   return (
     <h4
-      className="grow-0 shrink w-full text-text-primary text-2xl font-mono font-semibold mt-4 mb-2"
+      className="grow-0 shrink w-full text-text-primary text-lg md:text-2xl font-mono font-semibold mt-2 md:mt-4 mb-0.5 md:mb-2"
       {...props}
     />
   );
@@ -41,7 +41,7 @@ function H4(props: object) {
 function P(props: object) {
   return (
     <p
-      className="text-text-secondary text-2xl text-sans w-full h-auto"
+      className="text-text-secondary text-lg md:text-2xl text-sans w-full h-auto"
       {...props}
     />
   );
@@ -63,7 +63,7 @@ function A(props: { href?: string }) {
   } else {
     return (
       <a
-        className="text-accent hover:underline text-2xl text-sans"
+        className="text-accent hover:underline text-lg md:text-2xl text-sans"
         {...props}
       />
     );
@@ -73,7 +73,7 @@ function A(props: { href?: string }) {
 function OL(props: object) {
   return (
     <ol
-      className="list-decimal list-inside text-text-secondary text-2xl text-sans w-full h-auto px-6"
+      className="list-decimal list-inside text-text-secondary text-lg md:text-2xl text-sans w-full h-auto px-6"
       {...props}
     />
   );
@@ -82,7 +82,7 @@ function OL(props: object) {
 function UL(props: object) {
   return (
     <ul
-      className="list-disc list-inside text-text-secondary text-2xl text-sans w-full h-auto px-6"
+      className="list-disc list-inside text-text-secondary text-lg md:text-2xl text-sans w-full h-auto px-6"
       {...props}
     />
   );
@@ -100,7 +100,7 @@ function Blockquote(props: object) {
 function Table(props: object) {
   return (
     <table
-      className="my-4 border-collapse border border-text-primary w-full text-text-secondary text-2xl text-sans"
+      className="my-4 border-collapse border border-text-primary w-full text-text-secondary text-lg md:text-2xl text-sans"
       {...props}
     />
   );

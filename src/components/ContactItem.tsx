@@ -11,8 +11,8 @@ function ContactItem({
 }) {
   return (
     <div className="flex items-center space-x-4">
-      <div className="text-3xl text-accent">{icon}</div>
-      <div className="text-2xl text-text-primary">
+      <div className="text-xl md:text-3xl text-accent">{icon}</div>
+      <div className="text-lg md:text-2xl text-text-primary">
         <a
           href={href}
           target="_blank"
